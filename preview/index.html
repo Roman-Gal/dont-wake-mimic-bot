@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Скриня міміка · прототип віджета</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111713;color:#ecece4;font:16px/1.5 system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(ellipse at 50% 40%,#293329 0,transparent 65%)}.wrap{max-width:440px;margin:auto;padding:28px 18px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px;gap:12px}.brand{font-size:12px;letter-spacing:2px;color:#b9c3b4}.theme{border:1px solid #53614f;background:transparent;color:#d9e0d4;border-radius:20px;padding:8px 12px;font:13px system-ui;cursor:pointer}.sender{display:flex;align-items:center;gap:10px;margin-bottom:10px}.avatar{height:36px;width:36px;border-radius:50%;background:#cbb379;color:#222a20;display:flex;align-items:center;justify-content:center;font:700 20px serif}.sender b{display:block;font-size:14px}.sender span{display:block;font-size:12px;color:#abb7a5}.bubble{max-width:360px;margin-left:24px;border:1px solid #414a3b;border-radius:4px 18px 18px;overflow:hidden;box-shadow:0 18px 80px #0005}iframe{display:block;width:100%;height:551px;border:0;background:#202322}.caption{font-size:12px;color:#b0baa8;text-align:center;margin:15px 0 25px}details{border-top:1px solid #384332;padding-top:16px;color:#c4cebd;font-size:14px}summary{cursor:pointer;color:#e3e7d9}li{margin:9px 0}details p{color:#a7b49f;font-size:13px}.light iframe{background:#f5f5f0}@media(max-width:360px){.wrap{padding:18px 10px}.bubble{margin-left:0}iframe{height:565px}}button:focus-visible,summary:focus-visible{outline:2px solid #dfc587;outline-offset:3px}
+</style></head><body><main class="wrap">
+<div class="top"><span class="brand">MIMIC / WIDGET LAB</span><button class="theme" id="theme">Світла тема</button></div>
+<div class="sender"><div class="avatar">М</div><div><b>Скриня міміка</b><span>локальний ігровий прототип</span></div></div>
+<div class="bubble"><iframe id="game" src="/card" title="Ігровий віджет Скриня міміка"></iframe></div>
+<p class="caption">Одна картка. Шість замків. Твоя жадібність.</p>
+<details><summary>Як грати</summary><ul>
+<li>Відкривай замки: кожен додає золото.</li><li>Перший замок безпечний. Далі ризик пробудження: 12%, 22%, 35%, 50%, 65%.</li>
+<li>«Забрати й піти» зберігає здобич. Мімік забирає лише золото поточної спроби.</li><li>Відкриєш усі шість — 405 золота збережуться автоматично.</li>
+</ul><p>Золото лише ігрове. Прогрес зберігається на цьому комп’ютері. Це браузерний перегляд того самого HTML, який бот надсилає у Telegram; мережевий міст є лише у перегляді.</p></details>
+</main><script>
+let light=false;const frame=document.getElementById('game');
+function theme(){document.body.classList.toggle('light',light);frame.contentWindow.postMessage({theme:light?'light':'dark'},location.origin);document.getElementById('theme').textContent=light?'Темна тема':'Світла тема'}
+document.getElementById('theme').onclick=()=>{light=!light;theme()};frame.onload=theme;
+window.addEventListener('message',event=>{if(event.origin===location.origin&&event.source===frame.contentWindow&&Number.isFinite(event.data?.height)){frame.style.height=Math.max(50,Math.min(650,event.data.height))+'px'}});
+</script></body></html>
